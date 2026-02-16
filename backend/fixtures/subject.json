@@ -1,0 +1,93 @@
+[
+    {
+        "model":"service.subject",
+        "pk":1,
+        "fields":{
+            "name":"Verbal Ability",
+            "code":"CVA101",
+            "description":"description",
+            "course":1,
+            "is_deleted":false,
+            "is_active":true,
+            "total_questions":25,
+            "created_at":"2020-01-01",
+            "updated_at":"2020-01-01"
+        }
+    },
+    {
+        "model":"service.subject",
+        "pk":2,
+        "fields":{
+            "name":"Quantitative Analysis",
+            "code":"CQA102",
+            "description":"description",
+            "course":1,
+            "is_deleted":false,
+            "is_active":true,
+            "total_questions":25,
+            "created_at":"2020-01-02",
+            "updated_at":"2020-01-02"
+        }
+    },
+    {
+        "model":"service.subject",
+        "pk":3,
+        "fields":{
+            "name":"Logical Reasoning",
+            "code":"CLR103",
+            "description":"description",
+            "course":1,
+            "is_deleted":false,
+            "is_active":true,
+            "total_questions":25,
+            "created_at":"2020-01-03",
+            "updated_at":"2020-01-03"
+        }
+    },
+    {
+        "model":"service.subject",
+        "pk":4,
+        "fields":{
+            "name":"General Awareness",
+            "code":"CGA104",
+            "description":"description",
+            "course":1,
+            "is_deleted":false,
+            "is_active":true,
+            "total_questions":25,
+            "created_at":"2020-01-04",
+            "updated_at":"2020-01-04"
+        }
+    },
+    {
+        "model":"service.subject",
+        "pk":5,
+        "fields":{
+            "name":"Verbal Ability",
+            "code":"KVA201",
+            "description":"description",
+            "course":2,
+            "is_deleted":false,
+            "is_active":true,
+            "total_questions":25,
+            "created_at":"2020-02-01",
+            "updated_at":"2020-02-01"
+        }
+    },
+    {
+        "model":"service.subject",
+        "pk":6,
+        "fields":{
+            "name":"Quantitative Ability",
+            "code":"KQA202",
+            "description":"description",
+            "course":2,
+            "is_deleted":false,
+            "is_active":true,
+            "total_questions":25,
+            "created_at":"2020-02-02",
+            "updated_at":"2020-02-02"
+        }
+    }
+
+]

@@ -1,0 +1,2 @@
+
+enum ExamType { online, physical }

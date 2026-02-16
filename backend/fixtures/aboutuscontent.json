@@ -1,0 +1,39 @@
+[
+    {
+        "model":"info.aboutuscontent",
+        "pk":1,
+        "fields":{
+            "heading":"Why edu_platform?",
+            "description":"Description",
+            "sub_heading":"Design for 100% Success",
+            "created_at":"2020-01-01",
+            "updated_at":"2020-01-01"
+
+        }
+    },
+    {
+        "model":"info.aboutuscontent",
+        "pk":2,
+        "fields":{
+            "heading":"Why edu_platform?",
+            "description":"Description",
+            "sub_heading":"What's in it for you",
+            "created_at":"2020-01-02",
+            "updated_at":"2020-01-02"
+
+        }
+    },
+    {
+        "model":"info.aboutuscontent",
+        "pk":3,
+        "fields":{
+            "heading":"Why edu_platform?",
+            "description":"Description",
+            "sub_heading":"Study from anywhere",
+            "created_at":"2020-01-03",
+            "updated_at":"2020-01-03"
+
+        }
+    }
+
+]

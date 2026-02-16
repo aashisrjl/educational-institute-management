@@ -1,0 +1,5 @@
+name,code,workspace
+Super Admin,super_admin,admin
+College User,college_admin,college
+School User,school_admin,school
+Student User,student,student

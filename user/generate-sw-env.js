@@ -1,0 +1,30 @@
+// eslint-disable-next-line no-undef
+import fs from 'fs';
+import dotenv from 'dotenv';
+
+// Load environment variables from .env file
+dotenv.config();
+
+const {
+  VITE_FIREBASE_API_KEY,
+  VITE_FIREBASE_AUTH_DOMAIN,
+  VITE_FIREBASE_PROJECT_ID,
+  VITE_FIREBASE_STORAGE_BUCKET,
+  VITE_FIREBASE_MESSAGING_SENDER_ID,
+  VITE_FIREBASE_APP_ID,
+  VITE_FIREBASE_MEASUREMENT_ID,
+
+  // eslint-disable-next-line no-undef
+} = process.env;
+
+const content = `const swEnv = {
+  VITE_FIREBASE_API_KEY: '${VITE_FIREBASE_API_KEY}',
+  VITE_FIREBASE_AUTH_DOMAIN: '${VITE_FIREBASE_AUTH_DOMAIN}',
+  VITE_FIREBASE_PROJECT_ID: '${VITE_FIREBASE_PROJECT_ID}',
+  VITE_FIREBASE_STORAGE_BUCKET: '${VITE_FIREBASE_STORAGE_BUCKET}',
+  VITE_FIREBASE_MESSAGING_SENDER_ID: '${VITE_FIREBASE_MESSAGING_SENDER_ID}',
+  VITE_FIREBASE_APP_ID: '${VITE_FIREBASE_APP_ID}',
+  VITE_FIREBASE_MEASUREMENT_ID: '${VITE_FIREBASE_MEASUREMENT_ID}'
+};`;
+
+fs.writeFileSync('./public/swEnv.js', content);

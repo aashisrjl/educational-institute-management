@@ -1,0 +1,53 @@
+[
+    {
+      "model": "service.service",
+      "pk": 1,
+      "fields": {
+        "name": "CMAT/KUUMAT",
+        "description": "description.",
+        "service_type": "1",
+        "code":"mat-01",
+        "created_at": "2020-01-01",
+        "updated_at": "2020-01-01"
+      }
+    },
+    {
+      "model": "service.service",
+      "pk": 2,
+      "fields": {
+        "name": "IT Counselling",
+        "description": "description",
+        "service_type": "3",
+        "code":"it-01",
+        "created_at": "2020-01-02",
+        "updated_at": "2020-01-02"
+      }
+    },
+    {
+        "model":"service.service",
+        "pk":3,
+        "fields":{
+            "name":"Abroad Studies",
+            "description":"description",
+            "service_type":"2",
+            "code":"abroad-01",
+            "created_at": "2020-01-03",
+            "updated_at": "2020-01-03"
+
+        }
+    },
+    {
+        "model":"service.service",
+        "pk":4,
+        "fields":{
+            "name":"Career Counselling",
+            "description":"description",
+            "service_type":"2",
+            "code":"career-01",
+            "created_at": "2020-01-04",
+            "updated_at": "2020-01-04"
+
+        }
+    }
+
+  ]

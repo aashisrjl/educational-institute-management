@@ -1,0 +1,11 @@
+version: '3'
+services:
+  app_staging:
+    container_name: sikai_frontend_staging
+    image: sikai_frontend_staging
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - 3050:80
+    restart: always

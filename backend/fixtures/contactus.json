@@ -1,0 +1,36 @@
+[
+    {
+        "model":"info.contactus",
+        "pk":1,
+        "fields":{
+            "heading":"info@edu_platform.com",
+            "description":"Kupondole, Kathmandu",
+            "created_at":"2020-01-01",
+            "updated_at":"2020-01-01"
+
+        }
+    },
+    {
+        "model":"info.contactus",
+        "pk":2,
+        "fields":{
+            "heading":"Address",
+            "description":"New Plaza Rd, Kathmandu",
+            "created_at":"2020-01-01",
+            "updated_at":"2020-01-01"
+
+        }
+    },
+    {
+        "model":"info.contactus",
+        "pk":3,
+        "fields":{
+            "heading":"Phone No",
+            "description":"+977 0123 456 789",
+            "created_at":"2020-01-01",
+            "updated_at":"2020-01-01"
+
+        }
+    }
+
+]

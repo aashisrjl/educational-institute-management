@@ -1,0 +1,1 @@
+enum QuizType { exam, mockTest }

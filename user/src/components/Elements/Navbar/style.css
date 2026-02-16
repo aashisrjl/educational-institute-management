@@ -1,0 +1,16 @@
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 10px 0;
+  z-index: 20;
+}
+
+.navbar-transparent {
+  background-color: transparent;
+}
+
+.navbar-solid {
+  background-color: var(--chakra-colors-gray-700);
+}

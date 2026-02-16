@@ -1,0 +1,13 @@
+[
+    {
+        "model":"info.maplocation",
+        "pk":1,
+        "fields":{
+            "longitude":"27.70113996596937",
+            "latitude":"85.32261579576951",
+            "created_at":"2020-01-01",
+            "updated_at":"2020-01-01"
+        }
+    }
+
+]

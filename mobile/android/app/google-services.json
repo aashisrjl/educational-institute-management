@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "483479498997",
+    "project_id": "saral-shikshya-production",
+    "storage_bucket": "saral-shikshya-production.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:483479498997:android:5f6d3dbf14c3739a76d5bc",
+        "android_client_info": {
+          "package_name": "com.saralshikshya.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAAax-IMvKFY8qkJT61hndyFc0wFVPXfVU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

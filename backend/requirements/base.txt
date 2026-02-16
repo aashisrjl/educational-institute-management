@@ -1,0 +1,32 @@
+pytz==2022.7.1  # https://github.com/stub42/pytz
+python-slugify==8.0.1  # https://github.com/un33k/python-slugify
+Pillow==9.4.0  # https://github.com/python-pillow/Pillow
+argon2-cffi==21.3.0  # https://github.com/hynek/argon2_cffi
+redis==4.5.1  # https://github.com/redis/redis-py
+hiredis==2.2.2  # https://github.com/redis/hiredis-py
+celery # pyup: < 6.0  # https://github.com/celery/celery
+django-celery-beat  # https://github.com/celery/django-celery-beat
+flower==1.2.0  # https://github.com/mher/flower
+pandas==2.2.3
+openpyxl==3.1.2
+xlrd==2.0.1
+requests
+# Django
+# ------------------------------------------------------------------------------
+django==4.0.10  # pyup: < 4.1  # https://www.djangoproject.com/
+django-environ==0.10.0  # https://github.com/joke2k/django-environ
+django-model-utils==4.3.1  # https://github.com/jazzband/django-model-utils
+django-redis==5.2.0  # https://github.com/jazzband/django-redis
+# Django REST Framework
+djangorestframework==3.14.0  # https://github.com/encode/django-rest-framework
+django-cors-headers==3.14.0  # https://github.com/adamchainz/django-cors-headers
+# DRF-spectacular for api documentation
+drf-spectacular==0.26.0  # https://github.com/tfranzel/drf-spectacular
+djangorestframework-simplejwt==5.2.2
+django-filter==23.2
+nepali-datetime==1.0.8.2
+datetime_nepali==1.0.0.5
+django-extensions==3.2.1  # https://github.com/django-extensions/django-extensions
+django-silk==5.0.3
+firebase-admin==6.5.0
+drf-recaptcha==3.1.0

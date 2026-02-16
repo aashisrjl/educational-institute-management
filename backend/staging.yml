@@ -1,0 +1,76 @@
+version: '3'
+volumes:
+  staging_postgres_data_tmp: {}
+  staging_postgres_data_backups_tmp: {}
+  # staging_django_static: {}
+  # staging_django_media: {}
+services:
+  django: &django
+    build:
+      context: .
+      dockerfile: ./compose/production/django/Dockerfile
+    image: sikaai_staging_django
+    container_name: sikaai_staging_django_tmp
+    volumes:
+      - /home/staging/volumes/static_files:/app/staticfiles
+      - /home/staging/volumes/media_files:/app/media
+      - /home/staging/volumes/logs:/app/error_logs
+    ports:
+      - "5050:5000"
+    depends_on:
+      - postgres
+      - redis
+    env_file:
+      - ./.envs/staging/.django.env
+    command: /start
+    restart: always
+  postgres:
+    container_name: sikaai_dbservice_staging_tmp
+    image: postgres:latest
+    volumes:
+      - staging_postgres_data_tmp:/var/lib/postgresql/data
+      - staging_postgres_data_backups_tmp:/backups
+    restart: always
+    env_file:
+      - ./.envs/staging/.django.env
+    ports:
+      - "5435:5432"
+  redis:
+    image: redis:6.2-alpine
+    container_name: redis_staging_tmp
+    restart: always
+    ports:
+      - '6377:6379'
+    volumes:
+      - "/home/staging/redis_data/data:/data"
+  celeryworker:
+    <<: *django
+    image: sikaai_staging_celeryworker_tmp
+    container_name: sikaai_staging_celeryworker_tmp
+    command: /start-celeryworker
+    ports:
+      - "6050:5555"
+    restart: always
+  # celerybeat:
+  #   <<: *django
+  #   image: sikaai_staging_celerybeat
+  #   command: /start-celerybeat
+  flower:
+    <<: *django
+    image: sikaai_staging_flower_tmp
+    container_name: sikaai_staging_flower_tmp
+    command: /start-flower
+    ports:
+      - "6060:5455"
+#  nginx:
+#    build:
+#      context: .
+#      dockerfile: ./compose/production/nginx/Dockerfile
+#    image: sikaai_local_nginx
+#    depends_on:
+#      - django
+#    volumes:
+#      - staging_django_static:/usr/share/nginx/static:ro
+#      - staging_django_media:/usr/share/nginx/media
+#    ports:
+#      - "9000:80"

@@ -1,0 +1,92 @@
+version: '3'
+
+volumes:
+  sikaai_local_postgres_data: {}
+  sikaai_local_postgres_data_backups: {}
+
+services:
+  django: &django
+    build:
+      context: .
+      dockerfile: ./compose/local/django/Dockerfile
+    image: sikaai_local_django
+    container_name: sikaai_local_django
+    depends_on:
+      - postgres
+      - redis
+    volumes:
+      - .:/app:z
+    env_file:
+      - ./.envs/.local/.django
+    ports:
+      - "20500:8000"
+    command: /start
+
+  adminer:
+    image: adminer
+    container_name: sikaai_local_adminer
+    restart: always
+    ports:
+      - "20509:8080"
+
+  postgres:
+    build:
+      context: .
+      dockerfile: ./compose/production/postgres/Dockerfile
+    image: sikaai_production_postgres
+    container_name: sikaai_local_postgres
+    ports:
+    - "20506:5432"
+    volumes:
+      - sikaai_local_postgres_data:/var/lib/postgresql/data
+      - sikaai_local_postgres_data_backups:/backups
+    env_file:
+      - ./.envs/.local/.django
+
+  docs:
+    image: sikaai_local_docs
+    container_name: sikaai_local_docs
+    build:
+      context: .
+      dockerfile: ./compose/local/docs/Dockerfile
+    env_file:
+      - ./.envs/.local/.django
+    volumes:
+      - ./docs:/docs:z
+      - ./config:/app/config:z
+      - ./edu_platform:/app/edu_platform:z
+    ports:
+      - "9000:9000"
+    command: /start-docs
+
+  redis:
+    image: redis:6
+    container_name: sikaai_local_redis
+
+  celeryworker:
+    <<: *django
+    image: sikaai_local_celeryworker
+    container_name: sikaai_local_celeryworker
+    depends_on:
+      - redis
+      - postgres
+    ports: []
+    command: /start-celeryworker
+
+  celerybeat:
+    <<: *django
+    image: sikaai_local_celerybeat
+    container_name: sikaai_local_celerybeat
+    depends_on:
+      - redis
+      - postgres
+    ports: []
+    command: /start-celerybeat
+
+  flower:
+    <<: *django
+    image: sikaai_local_flower
+    container_name: sikaai_local_flower
+    ports:
+      - "5555:5555"
+    command: /start-flower

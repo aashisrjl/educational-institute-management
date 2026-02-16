@@ -1,0 +1,93 @@
+.rbc-calendar {
+  width: 100%;
+  overflow-x: auto;
+  position: relative;
+}
+
+.rbc-time-view {
+  margin-top: 10px;
+  border-radius: 10px;
+  min-width: 900px;
+}
+
+/* Style for the header in the calendar */
+.rbc-header {
+  background: #f7fafc;
+  color: black;
+  padding: 16px;
+  font-weight: bold;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0;
+  border: none;
+}
+
+/* Style for the time header gutter (where time labels are displayed i.e. top left element) */
+.rbc-time-header-gutter {
+  display: flex;
+  background: #f7fafc;
+  padding: 16px;
+  align-items: center;
+  width: 140px;
+}
+
+/* Style for the time gutter (side area with time slots) */
+.rbc-time-gutter {
+  display: flex;
+  justify-content: center;
+  background: white;
+  text-align: center;
+  width: 140px;
+}
+
+/* Center text in the time gutter when in time view (week/day view) */
+.rbc-time-view .rbc-time-gutter {
+  text-align: center;
+}
+
+.rbc-timeslot-group {
+  min-height: 80px;
+  background: white;
+}
+.rbc-time-content {
+  border-top: none;
+}
+
+.rbc-events-container {
+  border: none;
+}
+
+/* Remove all borders from headers and date cells */
+.rbc-header,
+.rbc-date-cell {
+  border: none !important;
+}
+
+/* Hide the "all-day" cell */
+.rbc-allday-cell {
+  display: none !important;
+}
+
+.rbc-time-header.rbc-overflowing {
+  border-right: none;
+}
+
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: #a0aec0;
+  border-radius: 10px;
+}
+
+.rbc-event-label {
+  display: none;
+}
+
+.rbc-event-content {
+  font-size: 15px;
+  font-weight: 500;
+}

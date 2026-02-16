@@ -1,0 +1,52 @@
+.pagination li {
+  display: flex;
+  padding: 0 4px;
+  height: 40px;
+  width: 40px;
+  line-height: 28px;
+  text-align: center;
+  justify-content: center;
+  align-items: center;
+}
+.pagination li a {
+  display: flex;
+  padding: 0 4px;
+  height: 40px;
+  width: 40px;
+  line-height: 28px;
+  text-align: center;
+  justify-content: center;
+  align-items: center;
+}
+
+.pagination {
+  display: flex;
+  width: 100%;
+  max-width: 100%;
+  justify-content: center;
+  position: relative;
+  align-items: center;
+}
+
+.pagination .previous {
+  display: flex;
+  position: absolute;
+  left: 0;
+  margin: 0;
+}
+
+.pagination .next {
+  position: absolute;
+  right: 30px;
+  padding: 0;
+}
+
+.pagination li.selected {
+  display: grid;
+  place-items: center;
+  border-radius: 100%;
+  width: 40px;
+  height: 40px;
+  background: #1e85c7;
+  color: white;
+}

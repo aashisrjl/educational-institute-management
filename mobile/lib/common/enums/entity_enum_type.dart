@@ -1,0 +1,5 @@
+enum EntityEnumType{
+  forum,
+  comment;
+
+}

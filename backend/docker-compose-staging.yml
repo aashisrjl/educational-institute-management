@@ -1,0 +1,65 @@
+version: '3'
+volumes:
+  staging_postgres_data: {}
+  staging_postgres_data_backups: {}
+services:
+  django: &django
+    build:
+      context: .
+      dockerfile: ./compose/production/django/Dockerfile
+    image: saral-siksha
+    container_name: saral-siksha
+    volumes:
+      - /home/saral-siksha/static_files:/app/staticfiles
+      - /home/saral-siksha/media_files:/app/media
+      - /home/production/volumes/logs:/app/error_logs
+      - /home/datumserver/saralsikshya/saral-shikshya-72659-firebase-adminsdk-zimiu-998673f8c0.json:/app/edu_platform/saral-shikshya-72659-firebase-adminsdk-zimiu-998673f8c0.json
+    ports:
+      - "5005:5000"
+    depends_on:
+      - postgres
+      - redis
+    env_file:
+      - ./.envs/.staging/.django.env
+    command: /start
+    restart: always
+  postgres:
+    container_name: saraldb
+    image: postgres:15.2
+    volumes:
+      - staging_postgres_data:/var/lib/postgresql/data
+      - staging_postgres_data_backups:/backups
+    restart: always
+    env_file:
+      - ./.envs/.staging/.django.env
+    ports:
+      - "5434:5432"
+  redis:
+    image: redis:6.2-alpine
+    container_name: saralredis
+    restart: always
+    ports:
+      - '6380:6379'
+    volumes:
+      - "/home/redis_data/data:/data"
+  celeryworker:
+    <<: *django
+    image: saral-celery
+    container_name: saral-celery
+    command: /start-celeryworker
+    ports:
+      - "6002:5555"
+  celerybeat:
+    <<: *django
+    image: saral_staging_celerybeat
+    container_name: saral-celerybeat
+    command: /start-celerybeat
+    ports:
+      - "6003:5556"
+  flower:
+    <<: *django
+    image: saral_flower
+    container_name: saral_flower
+    command: /start-flower
+    ports:
+      - "6001:5455"

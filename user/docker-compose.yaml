@@ -1,0 +1,11 @@
+version: '3'
+services:
+  app:
+    container_name: saral-fe
+    image: saral-fe
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - 3055:80
+    restart: always
